@@ -1,20 +1,24 @@
 import { filter, map } from 'rxjs';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import { NavigationEnd, NavigationStart, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, output, signal, viewChild } from '@angular/core';
 
+import { PRIMARY_SOCIAL_LINKS } from '@core/constants/portfolio.constant';
 import { NavigationItem } from '@models/navigation.model';
+import { SocialChannelLink } from '@models/social-link.model';
 import { ResumeDownload } from '@services/resume-download-service/resume-download';
 import { ThemeService } from '@services/theme/theme.service';
 import { AppLoader } from '@shared/components/loader/loader';
+import { SocialIcon } from '@shared/components/social-icon/social-icon';
 
 @Component({
   selector: 'app-header',
-  imports: [RouterLink, RouterLinkActive, AppLoader],
+  imports: [RouterLink, RouterLinkActive, AppLoader, SocialIcon],
   templateUrl: './header.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '(document:keydown.escape)': 'onEscapeKey()',
+    '(window:resize)': 'onWindowResize()',
   },
 })
 export class Header {
@@ -39,12 +43,27 @@ export class Header {
     { initialValue: this.router.url }
   );
 
+  constructor() {
+    this.router.events
+      .pipe(
+        filter((event): event is NavigationStart => event instanceof NavigationStart),
+        takeUntilDestroyed()
+      )
+      .subscribe(() => {
+        this.isMenuOpen.set(false);
+      });
+  }
+
   protected readonly isHomeRoute = computed(() => this.currentUrl().split(/[?#]/)[0] === '/');
   protected readonly resumeButtonLabel = computed(() =>
     this.isResumeDownloading() ? 'Downloading...' : 'Resume'
   );
   protected readonly themeToggleLabel = computed(() =>
     this.isDarkTheme() ? 'Switch to light theme' : 'Switch to dark theme'
+  );
+  protected readonly socialLinks: readonly SocialChannelLink[] = PRIMARY_SOCIAL_LINKS;
+  protected readonly desktopSocialLinks: readonly SocialChannelLink[] = PRIMARY_SOCIAL_LINKS.filter(
+    (link) => link.external
   );
 
   protected readonly navigationItems: readonly NavigationItem[] = [
@@ -110,6 +129,12 @@ export class Header {
     if (this.isHomeRoute() && item.sectionId) {
       event.preventDefault();
       this.sectionNavigation.emit(item.sectionId);
+    }
+  }
+
+  protected onWindowResize(): void {
+    if (this.isMenuOpen() && window.innerWidth >= 1024) {
+      this.isMenuOpen.set(false);
     }
   }
 

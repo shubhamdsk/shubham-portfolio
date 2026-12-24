@@ -31,9 +31,28 @@
             </a>
             }
             }
+
+            <div class="mt-2 flex flex-wrap items-center gap-2 border-t border-line pt-2 lg:hidden">
+                @for (social of socialLinks; track social.id) {
+                <a class="inline-flex min-h-10 items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-muted transition hover:bg-surface-2 hover:text-ink"
+                    [href]="social.url" [attr.target]="social.external ? '_blank' : null"
+                    [attr.rel]="social.external ? 'noopener noreferrer' : null" [attr.aria-label]="social.ariaLabel"
+                    (click)="onEscapeKey()">
+                    <app-social-icon [icon]="social.icon" />
+                    <span>{{ social.label }}</span>
+                </a>
+                }
+            </div>
         </nav>
 
         <div class="inline-flex shrink-0 items-center gap-2">
+            @for (social of desktopSocialLinks; track social.id) {
+            <a class="hidden size-9 items-center justify-center rounded-full border border-line text-ink-2 transition hover:border-line-strong hover:bg-surface-2 hover:text-ink lg:inline-flex"
+                [href]="social.url" target="_blank" rel="noopener noreferrer" [attr.aria-label]="social.ariaLabel"
+                [attr.title]="social.label">
+                <app-social-icon [icon]="social.icon" />
+            </a>
+            }
             <button type="button"
                 class="relative inline-flex size-9 items-center justify-center rounded-full border border-line text-ink-2 transition hover:border-line-strong hover:bg-surface-2 hover:text-ink"
                 [attr.aria-label]="themeToggleLabel()" [attr.title]="themeToggleLabel()" (click)="onThemeToggle()">

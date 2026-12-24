@@ -54,6 +54,12 @@
                     </a>
                 </li>
                 }
+                <li>
+                    <a class="text-link" [href]="emailHref" aria-label="Send an email to Shubham Deshmukh">
+                        Email
+                        <span aria-hidden="true">&rarr;</span>
+                    </a>
+                </li>
             </ul>
         </div>
 
@@ -63,9 +69,15 @@
 
             <div class="relative p-6 pb-24 sm:p-7 sm:pb-24">
                 <div class="flex items-center gap-4 border-b border-line pb-5">
+                    @if (!hasProfileImageError()) {
+                    <img class="size-14 shrink-0 rounded-2xl border border-line-strong bg-surface-2 object-cover object-top shadow-card"
+                        ngSrc="assets/profile/shubham-deshmukh.webp" width="56" height="56" priority
+                        alt="Shubham Deshmukh, Software Engineer" (error)="onProfileImageError()" />
+                    } @else {
                     <span
-                        class="mark-dark inline-flex size-12 shrink-0 items-center justify-center rounded-2xl font-display text-base font-bold"
+                        class="mark-dark inline-flex size-14 shrink-0 items-center justify-center rounded-2xl font-display text-base font-bold"
                         aria-hidden="true"><span class="text-brand">SD</span></span>
+                    }
 
                     <div class="min-w-0">
                         <p class="font-display text-lg leading-tight font-bold text-ink">Shubham Deshmukh</p>
@@ -126,12 +138,12 @@
     <app-brand-wave class="relative h-24 opacity-80 md:h-32" gradientId="hero-wave" />
 </section>
 
-<app-about />
+<app-about [headingLevel]="2" />
 
-<app-experience />
+<app-experience [headingLevel]="2" />
 
-<app-projects />
+<app-projects [headingLevel]="2" />
 
-<app-skills />
+<app-skills [headingLevel]="2" />
 
-<app-contact />
+<app-contact [headingLevel]="2" />

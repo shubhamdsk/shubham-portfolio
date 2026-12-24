@@ -1,11 +1,15 @@
+<a class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:border focus:border-line-strong focus:bg-surface focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-ink focus:shadow-card"
+  href="#main-content">Skip to main content</a>
+
 <app-header #appHeader (sectionNavigation)="onSectionNavigation($event)" />
 
-<main #mainContent
-  class="min-h-0 overflow-x-hidden overflow-y-auto scroll-smooth [scrollbar-color:var(--line-strong)_transparent] [scrollbar-gutter:stable] [scrollbar-width:thin]">
+<main id="main-content" #mainContent tabindex="-1"
+  class="main-scroll min-h-0 overflow-x-hidden overflow-y-auto scroll-smooth"
+  [class.main-scroll--active]="isScrolling()">
   <router-outlet />
 </main>
 
-<button type="button" aria-label="Scroll to top"
+<button type="button" aria-label="Scroll to top" title="Scroll to top"
   class="fixed right-4 bottom-16 z-20 inline-flex size-11 translate-y-2 items-center justify-center rounded-full border border-line-strong bg-surface text-ink opacity-0 shadow-card transition hover:bg-surface-2 sm:right-6"
   [class.pointer-events-none]="!isScrollTopVisible()" [class.opacity-100]="isScrollTopVisible()"
   [class.translate-y-0]="isScrollTopVisible()" (click)="onScrollTop()">

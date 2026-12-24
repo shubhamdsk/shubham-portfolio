@@ -3,9 +3,15 @@
         <div class="lg:sticky lg:top-8" appRevealOnScroll>
             <p class="eyebrow">{{ aboutContent().eyebrow }}</p>
 
+            @if (headingLevel() === 1) {
+            <h1 id="about-title" class="section-title">
+                {{ aboutContent().title }}
+            </h1>
+            } @else {
             <h2 id="about-title" class="section-title">
                 {{ aboutContent().title }}
             </h2>
+            }
 
             <p class="section-desc">
                 {{ aboutContent().description }}

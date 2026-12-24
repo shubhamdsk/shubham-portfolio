@@ -7,7 +7,7 @@
   <style>
     @page {
       size: A4;
-      margin: 11mm 13mm;
+      margin: 13mm 14mm;
     }
 
     * {
@@ -17,8 +17,8 @@
     body {
       margin: 0;
       font-family: 'Segoe UI', Calibri, Arial, sans-serif;
-      font-size: 9.1pt;
-      line-height: 1.36;
+      font-size: 9.8pt;
+      line-height: 1.44;
       color: #1f2937;
     }
 
@@ -28,38 +28,40 @@
     }
 
     header {
-      padding-bottom: 6pt;
+      padding-bottom: 8pt;
       border-bottom: 1.5pt solid #0f1b3d;
     }
 
     h1 {
       margin: 0;
-      font-size: 20pt;
+      font-size: 21pt;
       letter-spacing: 0.04em;
       color: #0f1b3d;
     }
 
     .headline {
-      margin: 1pt 0 3pt;
-      font-size: 10.5pt;
+      margin: 2pt 0 4pt;
+      font-size: 11pt;
       font-weight: 600;
       color: #4f46e5;
     }
 
     .contact {
-      font-size: 8.8pt;
+      font-size: 9.2pt;
       color: #4b5563;
     }
 
     .contact a {
-      color: #0f1b3d;
+      color: #4f46e5;
       font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2pt;
     }
 
     h2 {
-      margin: 9pt 0 4pt;
-      padding-bottom: 2pt;
-      font-size: 10pt;
+      margin: 12pt 0 5pt;
+      padding-bottom: 3pt;
+      font-size: 10.5pt;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: #0f1b3d;
@@ -71,7 +73,7 @@
     }
 
     .entry {
-      margin-bottom: 6pt;
+      margin-bottom: 9pt;
     }
 
     .entry-head {
@@ -94,16 +96,16 @@
     }
 
     ul {
-      margin: 2pt 0 0;
-      padding-left: 13pt;
+      margin: 3pt 0 0;
+      padding-left: 14pt;
     }
 
     li {
-      margin-bottom: 1pt;
+      margin-bottom: 2pt;
     }
 
     .project {
-      margin-top: 4pt;
+      margin-top: 6pt;
       break-inside: avoid;
     }
 
@@ -114,14 +116,14 @@
 
     .project-head span {
       font-weight: 400;
-      font-size: 8.6pt;
+      font-size: 9pt;
       color: #4b5563;
     }
 
     .skills {
       display: grid;
-      grid-template-columns: 7.2rem 1fr;
-      gap: 1.5pt 10pt;
+      grid-template-columns: 7.8rem 1fr;
+      gap: 2.5pt 12pt;
       margin: 0;
     }
 
@@ -146,6 +148,7 @@
       display: flex;
       justify-content: space-between;
       gap: 12pt;
+      margin-bottom: 3pt;
     }
 
     .education b {
@@ -163,26 +166,40 @@
 <body>
   <header>
     <h1>SHUBHAM DESHMUKH</h1>
-    <p class="headline">Software Engineer | Polyglot Full-Stack Developer | Angular · React · .NET · PostgreSQL</p>
+    <p class="headline">Software Engineer</p>
     <div class="contact">
       Pune, India | +91 7218438401 |
       <a href="mailto:shubhamdeshm37@gmail.com">shubhamdeshm37@gmail.com</a> |
-      <a href="https://www.linkedin.com/in/shubham-deshmukh1720">LinkedIn</a> |
+      <a href="https://www.linkedin.com/in/shubham-deshmukh1720/">LinkedIn</a> |
       <a href="https://github.com/shubhamdsk">GitHub</a> |
-      <a href="https://shubhamdsk.github.io/shubham-portfolio/">Portfolio</a>
+      <a href="https://shubham-portfolio.nexoralab.workers.dev/">Portfolio</a>
     </div>
   </header>
 
   <h2>Summary</h2>
   <p>
-    Polyglot software engineer with 2+ years of experience building web products from interface to database, currently
+    Software engineer with 2.5+ years of experience building web products from interface to database, currently
     developing software across lines of business for MSIG USA. Previously shipped enterprise Angular platforms for
-    Amdocs and Schaeffler, and builds full-stack products for small businesses through Nexora Studio.
+    Amdocs and Schaeffler.
   </p>
 
-  <h2>Experience</h2>
+  <h2>Technical Skills</h2>
+  <dl class="skills">
+    <dt>Frontend</dt>
+    <dd>Angular 19+, React, Next.js, TypeScript, JavaScript, RxJS, Signals, HTML5, SCSS, Tailwind CSS, AG Grid, Angular
+      Material</dd>
+    <dt>Backend and data</dt>
+    <dd>ASP.NET Core, C#, Node.js, REST APIs, SignalR, Server-Sent Events, PostgreSQL, SQL Server, Drizzle ORM</dd>
+    <dt>Cloud and delivery</dt>
+    <dd>Cloudflare Workers, Vercel, Neon, Docker, GitHub Actions, Git</dd>
+    <dt>Quality and tools</dt>
+    <dd>Vitest, Accessibility (WCAG), VS Code Extension API, Postman, Chrome DevTools, Agile/Scrum</dd>
+  </dl>
+
+  <h2>Professional Experience</h2>
   <div class="entry">
-    <div class="entry-head"><span>Software Engineer — Hare and Turtle AI Solutions</span><span>Sep 2026 – Present</span></div>
+    <div class="entry-head"><span>Software Engineer — Hare and Turtle AI Solutions</span><span>Sep 2026 – Present</span>
+    </div>
     <div class="entry-sub">Client: MSIG USA (insurance) | Pune</div>
     <ul>
       <li>Polyglot developer for MSIG USA, a large insurance group, building software across multiple lines of business
@@ -191,7 +208,8 @@
   </div>
 
   <div class="entry">
-    <div class="entry-head"><span>Software Engineer — Rabbit and Tortoise Technology Solutions</span><span>Jul 2024 – Aug 2026</span></div>
+    <div class="entry-head"><span>Software Engineer — Rabbit and Tortoise Technology Solutions</span><span>Jul 2024 –
+        Aug 2026</span></div>
     <div class="entry-sub">Clients: Amdocs and Schaeffler | Pune / Bengaluru</div>
     <ul>
       <li>Built and maintained enterprise Angular applications with TypeScript, RxJS, Signals, SCSS and REST APIs, with
@@ -200,7 +218,8 @@
     </ul>
 
     <div class="project">
-      <div class="project-head">Studioforce (Amdocs) <span>· Angular, TypeScript, SignalR, REST APIs</span></div>
+      <div class="project-head">Studioforce (Employer Client Project — Amdocs) <span>· Angular, TypeScript, SignalR,
+          REST APIs</span></div>
       <ul>
         <li>Built frontend features for an AI workflow platform where users build and run agent workflows on a
           drag-and-drop canvas, with node connections, panning and agent skill configuration.</li>
@@ -210,9 +229,11 @@
     </div>
 
     <div class="project">
-      <div class="project-head">AI-Assisted SW (Schaeffler) <span>· Angular 19, VS Code Extension API, Chokidar, REST APIs</span></div>
+      <div class="project-head">AI-Assisted SW (Employer Client Project — Schaeffler) <span>· Angular 19, VS Code
+          Extension API, Chokidar, REST APIs</span></div>
       <ul>
-        <li>Developed the Angular web UI for an AI-assisted Gradle error analysis platform and contributed to its VS Code
+        <li>Developed the Angular web UI for an AI-assisted Gradle error analysis platform and contributed to its VS
+          Code
           extension.</li>
         <li>Built project-wise, per-project and admin dashboards; sent build-error and changed-file context to backend
           services and displayed AI recommendations with filtering and pagination.</li>
@@ -220,7 +241,8 @@
     </div>
 
     <div class="project">
-      <div class="project-head">MBD – Model-Based Design (Schaeffler) <span>· Angular 19, Signals, AG Grid, Angular Material</span></div>
+      <div class="project-head">MBD – Model-Based Design (Employer Client Project — Schaeffler) <span>· Angular 19,
+          Signals, AG Grid, Angular Material</span></div>
       <ul>
         <li>Developed Angular modules for a requirement-to-Simulink-model generation platform in an automotive embedded
           software pipeline, with Excel and Polarion import workflows.</li>
@@ -229,27 +251,6 @@
       </ul>
     </div>
   </div>
-
-  <h2>Independent Work</h2>
-  <ul class="independent">
-    <li><b>Nexora Studio</b> — studio site and admin portal with case studies. <span>Next.js, Neon, Drizzle, Cloudflare Workers</span></li>
-    <li><b>Cattle Feed Billing</b> — billing, stock, dues and Marathi WhatsApp bills. <span>Next.js, PostgreSQL, Vercel</span></li>
-    <li><b>Shree Balaji Paints</b> — catalogue, WhatsApp quotations, paint calculator. <span>Next.js, Drizzle, Neon</span></li>
-    <li><b>Cricket Live</b> (open source) — real-time scores over Server-Sent Events. <span>React, ASP.NET Core, Redis</span></li>
-    <li><b>SQL Automation Next</b> (open source) — multi-database schema and SQL workspace. <span>React, .NET, YARP, Docker</span></li>
-  </ul>
-
-  <h2>Technical Skills</h2>
-  <dl class="skills">
-    <dt>Frontend</dt>
-    <dd>Angular 19+, React, Next.js, TypeScript, JavaScript, RxJS, Signals, HTML5, SCSS, Tailwind CSS, AG Grid, Angular Material</dd>
-    <dt>Backend and data</dt>
-    <dd>ASP.NET Core, C#, Node.js, REST APIs, SignalR, Server-Sent Events, PostgreSQL, SQL Server, Redis, Drizzle ORM</dd>
-    <dt>Cloud and delivery</dt>
-    <dd>Cloudflare Workers, Vercel, Neon, Docker, GitHub Actions, Git</dd>
-    <dt>Quality and tools</dt>
-    <dd>Vitest, Playwright, accessibility (WCAG), VS Code Extension API, Postman, Chrome DevTools, Agile/Scrum</dd>
-  </dl>
 
   <h2>Education</h2>
   <div class="education">

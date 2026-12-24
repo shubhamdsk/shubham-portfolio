@@ -1,18 +1,30 @@
+import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 
 import { Header } from './header';
+
+@Component({ template: '' })
+class DummyRoute {}
 
 describe('Header', () => {
   let component: Header;
   let fixture: ComponentFixture<Header>;
+  let router: Router;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [Header],
-      providers: [provideRouter([])],
+      providers: [
+        provideRouter([
+          { path: '', component: DummyRoute },
+          { path: 'about', component: DummyRoute },
+          { path: 'projects', component: DummyRoute },
+        ]),
+      ],
     }).compileComponents();
 
+    router = TestBed.inject(Router);
     fixture = TestBed.createComponent(Header);
     component = fixture.componentInstance;
     await fixture.whenStable();
@@ -88,5 +100,66 @@ describe('Header', () => {
 
     expect(toggle.getAttribute('aria-expanded')).toBe('false');
     expect(getNav().classList.contains('hidden')).toBe(true);
+  });
+
+  it('closes open mobile navigation on external route navigation', async () => {
+    const toggle = getMenuToggle();
+    toggle.click();
+    await fixture.whenStable();
+    expect(toggle.getAttribute('aria-expanded')).toBe('true');
+
+    await router.navigateByUrl('/about');
+    await fixture.whenStable();
+
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    expect(getNav().classList.contains('hidden')).toBe(true);
+  });
+
+  it('closes open mobile navigation when resizing to desktop width', async () => {
+    const toggle = getMenuToggle();
+    toggle.click();
+    await fixture.whenStable();
+    expect(toggle.getAttribute('aria-expanded')).toBe('true');
+
+    const originalInnerWidth = window.innerWidth;
+    Object.defineProperty(window, 'innerWidth', { value: 1280, configurable: true });
+    window.dispatchEvent(new Event('resize'));
+    await fixture.whenStable();
+
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    expect(getNav().classList.contains('hidden')).toBe(true);
+
+    Object.defineProperty(window, 'innerWidth', { value: originalInnerWidth, configurable: true });
+  });
+
+  it('marks only the active standalone route with nav-link-active and aria-current="page"', async () => {
+    await router.navigateByUrl('/about');
+    await fixture.whenStable();
+
+    const links = Array.from(getNav().querySelectorAll('a')) as HTMLAnchorElement[];
+    const homeLink = links.find((link) => link.textContent?.trim() === 'Home');
+    const aboutLink = links.find((link) => link.textContent?.trim() === 'About');
+
+    expect(homeLink?.classList.contains('nav-link-active')).toBe(false);
+    expect(homeLink?.getAttribute('aria-current')).toBeNull();
+    expect(aboutLink?.classList.contains('nav-link-active')).toBe(true);
+    expect(aboutLink?.getAttribute('aria-current')).toBe('page');
+  });
+
+  it('renders GitHub and LinkedIn links in desktop header and GitHub, LinkedIn, Email in mobile nav', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    const mobileLinks = Array.from(getNav().querySelectorAll(':scope > div a')) as HTMLAnchorElement[];
+    const desktopLinks = Array.from(
+      compiled.querySelectorAll('header > div > div:last-child > a')
+    ) as HTMLAnchorElement[];
+
+    expect(mobileLinks.map((a) => a.textContent?.trim())).toEqual(['GitHub', 'LinkedIn', 'Email']);
+    expect(desktopLinks.map((a) => a.getAttribute('title'))).toEqual(['GitHub', 'LinkedIn']);
+
+    for (const link of desktopLinks) {
+      expect(link.getAttribute('target')).toBe('_blank');
+      expect(link.getAttribute('rel')).toBe('noopener noreferrer');
+      expect(link.getAttribute('aria-label')).toBeTruthy();
+    }
   });
 });

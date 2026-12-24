@@ -23,8 +23,16 @@ export class Shell implements AfterViewInit {
   private readonly header = viewChild<Header>('appHeader');
 
   protected readonly isScrollTopVisible = signal(false);
+  protected readonly isScrolling = signal(false);
+  private scrollHideTimer: ReturnType<typeof setTimeout> | null = null;
 
   constructor() {
+    this.destroyRef.onDestroy(() => {
+      if (this.scrollHideTimer !== null) {
+        clearTimeout(this.scrollHideTimer);
+      }
+    });
+
     this.router.events.pipe(filter((event): event is NavigationStart => event instanceof NavigationStart),
       takeUntilDestroyed(this.destroyRef)
     ).subscribe(() => {
@@ -42,7 +50,8 @@ export class Shell implements AfterViewInit {
     fromEvent(mainContentElement, 'scroll').pipe(throttleTime(120),
       map(() => mainContentElement.scrollTop),
       takeUntilDestroyed(this.destroyRef)).subscribe((scrollTop) => {
-        this.isScrollTopVisible.set(scrollTop > 500);
+        this.isScrollTopVisible.set(scrollTop > 240);
+        this.showScrollbarTemporarily();
         this.updateActiveSection(mainContentElement);
       });
 
@@ -62,12 +71,37 @@ export class Shell implements AfterViewInit {
     this.scrollMainContentToTop('smooth');
   }
 
+  private showScrollbarTemporarily(): void {
+    this.isScrolling.set(true);
+
+    if (this.scrollHideTimer !== null) {
+      clearTimeout(this.scrollHideTimer);
+    }
+
+    this.scrollHideTimer = setTimeout(() => {
+      this.isScrolling.set(false);
+      this.scrollHideTimer = null;
+    }, 900);
+  }
+
   private scrollMainContentToTop(behavior: ScrollBehavior): void {
-    this.mainContent()?.nativeElement.scrollTo({
-      top: 0,
-      left: 0,
-      behavior,
-    });
+    const mainContentElement = this.mainContent()?.nativeElement;
+
+    if (!mainContentElement) {
+      return;
+    }
+
+    if (typeof mainContentElement.scrollTo === 'function') {
+      mainContentElement.scrollTo({
+        top: 0,
+        left: 0,
+        behavior,
+      });
+      return;
+    }
+
+    mainContentElement.scrollTop = 0;
+    mainContentElement.scrollLeft = 0;
   }
 
   private scrollToSection(sectionId: string): void {
@@ -84,11 +118,17 @@ export class Shell implements AfterViewInit {
     const targetTop =
       targetRect.top - mainContentRect.top + mainContentElement.scrollTop;
 
-    mainContentElement.scrollTo({
-      top: targetTop,
-      left: 0,
-      behavior: 'smooth',
-    });
+    if (typeof mainContentElement.scrollTo === 'function') {
+      mainContentElement.scrollTo({
+        top: targetTop,
+        left: 0,
+        behavior: 'smooth',
+      });
+      return;
+    }
+
+    mainContentElement.scrollTop = targetTop;
+    mainContentElement.scrollLeft = 0;
   }
 
   private updateCardSpotlight(event: PointerEvent): void {
@@ -104,7 +144,7 @@ export class Shell implements AfterViewInit {
   }
 
   private updateActiveSection(mainContentElement: HTMLElement): void {
-    if (this.router.url !== '/') {
+    if (this.router.url.split(/[?#]/)[0] !== '/') {
       return;
     }
 

@@ -3,9 +3,15 @@
     <header class="mb-10 md:mb-12" appRevealOnScroll>
       <p class="eyebrow">{{ experienceContent().eyebrow }}</p>
 
+      @if (headingLevel() === 1) {
+      <h1 id="experience-title" class="section-title">
+        {{ experienceContent().title }}
+      </h1>
+      } @else {
       <h2 id="experience-title" class="section-title">
         {{ experienceContent().title }}
       </h2>
+      }
 
       <p class="section-desc">
         {{ experienceContent().description }}

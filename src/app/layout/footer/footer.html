@@ -1,6 +1,18 @@
 <footer class="border-t border-line bg-bg">
-  <div class="page flex h-11 items-center justify-center gap-4 font-mono text-[0.7rem] text-muted sm:justify-between">
+  <div class="page flex min-h-11 flex-wrap items-center justify-center gap-x-4 gap-y-2 py-2 font-mono text-[0.7rem] text-muted sm:justify-between">
     <p>&copy; {{ year }} Shubham Deshmukh</p>
-    <p class="hidden tracking-[0.18em] uppercase sm:block">Plan &middot; Develop &middot; Deploy &middot; Grow</p>
+
+    <ul class="flex flex-wrap items-center gap-x-4 gap-y-1" aria-label="Footer social links">
+      @for (social of socialLinks; track social.id) {
+      <li>
+        <a class="inline-flex items-center gap-1.5 py-1 transition hover:text-ink" [href]="social.url"
+          [attr.target]="social.external ? '_blank' : null"
+          [attr.rel]="social.external ? 'noopener noreferrer' : null" [attr.aria-label]="social.ariaLabel">
+          <app-social-icon [icon]="social.icon" />
+          <span>{{ social.label }}</span>
+        </a>
+      </li>
+      }
+    </ul>
   </div>
 </footer>

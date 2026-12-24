@@ -4,32 +4,39 @@
             appRevealOnScroll>
             <div class="bg-brand absolute inset-x-0 top-0 h-px opacity-70" aria-hidden="true"></div>
 
-            <div class="relative grid gap-10 p-6 pb-28 sm:p-10 sm:pb-32 lg:grid-cols-[minmax(0,1.3fr)_minmax(18rem,1fr)] lg:items-end lg:p-12 lg:pb-36">
-                <div>
+            <div class="relative grid grid-cols-1 gap-10 p-6 pb-28 sm:p-10 sm:pb-32 lg:grid-cols-[minmax(0,1.3fr)_minmax(18rem,1fr)] lg:items-end lg:p-12 lg:pb-36">
+                <div class="min-w-0">
                     <p class="eyebrow">{{ contactContent().eyebrow }}</p>
 
+                    @if (headingLevel() === 1) {
+                    <h1 id="contact-title"
+                        class="font-display text-4xl leading-[1.05] font-bold tracking-[-0.03em] text-ink md:text-5xl">
+                        {{ contactContent().title }}
+                    </h1>
+                    } @else {
                     <h2 id="contact-title"
                         class="font-display text-4xl leading-[1.05] font-bold tracking-[-0.03em] text-ink md:text-5xl">
                         {{ contactContent().title }}
                     </h2>
+                    }
 
                     <p class="mt-4 max-w-lg text-muted md:text-lg">
                         {{ contactContent().description }}
                     </p>
 
-                    <a class="group mt-8 inline-flex max-w-full items-center gap-3 text-lg font-semibold break-all text-ink underline decoration-line-strong decoration-1 underline-offset-[0.35em] transition hover:text-accent hover:decoration-current md:text-2xl"
+                    <a class="btn btn-primary mt-8 w-full sm:w-auto"
                         [href]="emailHref()" [attr.aria-label]="'Send an email to ' + contactContent().email">
-                        {{ contactContent().email }}
-                        <span class="transition group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
+                        Send an email
+                        <span aria-hidden="true">&rarr;</span>
                     </a>
 
                     <p class="mt-4 text-sm text-muted">{{ contactContent().location }}</p>
                 </div>
 
-                <ul class="grid gap-1" aria-label="Other ways to connect">
+                <ul class="grid min-w-0 gap-1" aria-label="Other ways to connect">
                     @for (link of contactLinks(); track link.label) {
-                    <li>
-                        <a class="group flex items-center gap-4 rounded-2xl p-2.5 transition hover:bg-surface-2"
+                    <li class="min-w-0">
+                        <a class="group flex min-w-0 items-center gap-4 rounded-2xl p-2.5 transition hover:bg-surface-2"
                             [href]="link.href" [attr.aria-label]="link.ariaLabel"
                             [attr.target]="link.isExternal ? '_blank' : null"
                             [attr.rel]="link.isExternal ? 'noopener noreferrer' : null">
