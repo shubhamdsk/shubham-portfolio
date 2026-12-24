@@ -4,8 +4,8 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
+    "typecheck": "tsc --noEmit -p tsconfig.app.json",
     "build": "ng build",
-    "build:github-pages": "ng build --configuration production --base-href /shubham-portfolio/",
     "build:cloudflare": "ng build --configuration production --base-href /",
     "verify:cloudflare": "wrangler deploy --dry-run --config wrangler.jsonc",
     "deploy:cloudflare": "npm run build:cloudflare && wrangler deploy --config wrangler.jsonc",

@@ -1,4 +1,4 @@
-name: Deploy Angular Portfolio
+name: CI
 
 on:
   push:
@@ -17,61 +17,31 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  build:
-    name: Test and build
+  validate:
+    name: Typecheck, test, and build
     runs-on: ubuntu-24.04
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@v6
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@v6
         with:
-          node-version: 24
+          node-version-file: .nvmrc
           cache: npm
 
       - name: Install dependencies
         run: npm ci
 
+      - name: Typecheck
+        run: npm run typecheck
+
       - name: Run unit tests
-        run: npx ng test --watch=false
+        run: npm test -- --watch=false
 
-      - name: Build Angular app
-        run: npx ng build --configuration production --base-href /shubham-portfolio/
+      - name: Build production app
+        run: npm run build
 
-      # GitHub Pages has no SPA fallback: give every client route its own index.html so deep links return 200,
-      # and serve the app as 404.html for anything else.
-      - name: Add route entry points
-        working-directory: dist/shubham-portfolio/browser
-        run: |
-          for route in about skills experience projects contact; do
-            mkdir -p "$route"
-            cp index.html "$route/index.html"
-          done
-          cp index.html 404.html
-
-      - name: Upload GitHub Pages artifact
-        if: github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@v5
-        with:
-          path: dist/shubham-portfolio/browser
-
-  deploy:
-    name: Deploy to GitHub Pages
-    if: github.event_name != 'pull_request'
-    needs: build
-    runs-on: ubuntu-24.04
-
-    permissions:
-      pages: write
-      id-token: write
-
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v5
+      - name: Build Cloudflare output
+        run: npm run build:cloudflare

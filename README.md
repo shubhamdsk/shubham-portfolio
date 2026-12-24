@@ -42,7 +42,7 @@ Example:
 * Native Angular Control Flow
 * BEM-based SCSS
 * Responsive UI
-* GitHub Pages ready
+* Cloudflare Workers Static Assets hosting
 
 ## Features
 
@@ -137,16 +137,16 @@ Includes email, LinkedIn, GitHub, location, and availability details.
 
 ## Local Setup
 
-Install dependencies:
+Install dependencies (using Node `22.22.3` from `.nvmrc` and `npm@11.14.1`):
 
 ```bash
-npm install
+npm ci
 ```
 
 Run development server:
 
 ```bash
-npx ng serve
+npm start
 ```
 
 Open:
@@ -155,15 +155,27 @@ Open:
 http://localhost:4200
 ```
 
+Run tests and typecheck:
+
+```bash
+npm test -- --watch=false
+npm run typecheck
+```
+
 Build production version:
 
 ```bash
-npx ng build
+npm run build
 ```
 
 ## Cloudflare Workers deployment
 
-The Cloudflare deployment publishes the optimized portfolio as static assets on Workers. Angular builds to `dist/shubham-portfolio/browser` with a root base path. Workers Static Assets serves existing files directly. The small Worker entry point serves `index.html` for browser navigation requests so Angular can resolve client routes; requests for missing files and non-navigation paths retain the asset binding's 404 response.
+GitHub (`https://github.com/shubhamdsk/shubham-portfolio`) is the source-code repository, and **Cloudflare Workers** is the sole hosting platform:
+
+- **Production:** `https://shubham-portfolio.nexoralab.workers.dev/` (`wrangler.jsonc`, Worker `shubham-portfolio`)
+- **Preview:** `https://shubham-portfolio-preview.nexoralab.workers.dev/` (`wrangler.preview.jsonc`, Worker `shubham-portfolio-preview`)
+
+The Cloudflare deployment publishes the optimized portfolio as static assets on Workers. Angular builds to `dist/shubham-portfolio/browser` with a root base path (`/`). Workers Static Assets serves existing files directly. The small Worker entry point (`src/worker.js`) serves `index.html` for browser navigation requests so Angular can resolve client routes; requests for missing files and non-navigation paths retain the asset binding's 404 response.
 
 ### Local setup and preview
 
@@ -180,6 +192,8 @@ npm start
 Build and validate the Cloudflare artifact:
 
 ```bash
+npm test -- --watch=false
+npm run typecheck
 npm run build
 npm run build:cloudflare
 npm run verify:cloudflare
@@ -199,16 +213,16 @@ npm run preview:cloudflare
 
 ### Production setup and deployment
 
-1. Sign in to Cloudflare and confirm the account where the Worker should live. Wrangler creates the Worker named `shubham-portfolio` on its first deployment.
+1. Sign in to Cloudflare (`npx wrangler login` for local CLI usage) and confirm the account where the Worker lives.
 2. Create a Cloudflare API token from the **Edit Cloudflare Workers** template and scope it to only the intended account.
-3. In GitHub repository **Settings → Secrets and variables → Actions**, add:
+3. In GitHub repository **Settings → Secrets and variables → Actions**, configure:
    - `CLOUDFLARE_ACCOUNT_ID` — the target Cloudflare account ID.
    - `CLOUDFLARE_API_TOKEN` — the scoped API token.
-4. Push to `master` to run the `validate` job (tests, build, and `verify:cloudflare`) and then trigger the `deploy` job. A manual `workflow_dispatch` also requires checking **Confirm deployment to Cloudflare production** and selecting `master`.
+4. Push to `master` to run `.github/workflows/deploy-cloudflare.yml` (`validate` job: tests, build, and `verify:cloudflare`, followed by `deploy` to `cloudflare-production`). A manual `workflow_dispatch` also requires checking **Confirm deployment to Cloudflare production** and selecting `master`.
 
-The workflow separates `validate` from `deploy`, limiting `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` to the `deploy` job under the `cloudflare-production` GitHub environment. Configure **Required reviewers** on `cloudflare-production` (subject to GitHub plan/repository visibility rules) if a push to `master` should pause for human approval before deploying; without required reviewers, pushes to `master` deploy automatically once secrets are set.
+The workflow separates `validate` from `deploy`, limiting `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` to the `deploy` job under the `cloudflare-production` GitHub environment. Configure **Required reviewers** on `cloudflare-production` if a push to `master` should pause for human approval before deploying.
 
-> **Real deployment warning:** Local production deployment (after `npm exec -- wrangler login`) publishes directly to the production Worker (`shubham-portfolio`):
+> **Real deployment warning:** Local production deployment (after `npx wrangler login`) publishes directly to the production Worker (`shubham-portfolio`):
 >
 > ```bash
 > npm run deploy:cloudflare
@@ -216,28 +230,26 @@ The workflow separates `validate` from `deploy`, limiting `CLOUDFLARE_ACCOUNT_ID
 >
 > The GitHub Actions workflow is the recommended production path because it runs tests and artifact validation first.
 
-### GitHub Pages compatibility
-
-The existing Pages workflow remains separate and unchanged. Its build command is also available locally:
-
-```bash
-npm run build:github-pages
-```
-
-It uses `/shubham-portfolio/`; Cloudflare uses `/`.
-
 ### Rollback and recovery
 
 - **Identify a known-good version:** List recent deployments in the Cloudflare Dashboard (**Workers & Pages → shubham-portfolio → Deployments**) or run `npx wrangler deployments list --config wrangler.jsonc`.
 - **Roll back:** Select the previous successful version in the Cloudflare Dashboard or run `npx wrangler rollback --config wrangler.jsonc` (real deployment action). Rollback restores the prior Worker code and static assets while preserving existing custom-domain routes.
 - **Validate restored version:** Verify `/`, nested routes (e.g. `/projects`), theme switching, and `/assets/documents/Shubham_Deshmukh_Resume.pdf` (`application/pdf`).
-- **First-deployment failure:** If the very first Cloudflare deployment fails, no prior Cloudflare Worker version exists to roll back to; fix the issue on `master` and re-run the workflow. GitHub Pages remains an independent fallback prior to DNS/custom-domain cutover.
 - **Do not use `shubham-portfolio-preview` for production recovery.**
 
-### Verification status and current limitations
+### Custom domain setup
 
-- **Browser verification:** Verified interactively against local `wrangler dev` (`http://127.0.0.1:8787`) for routing, back/forward navigation, page titles, light/dark/system themes, reload persistence, resume PDF delivery, static assets, console/network cleanliness, and `375x812` mobile layout.
-- **Limitations:** No real Cloudflare deployment has been performed yet; local Windows verification ran on Node `v24.22.1` / npm `12.2.3` rather than CI's pinned `22.22.3` / `11.14.1`; Google Fonts remains an external runtime stylesheet (font inlining is disabled in `angular.json`); and remaining `npm audit` advisories are dev/build-only (`@angular/cli` / `@angular/build` requiring an Angular 22 major upgrade).
+1. In the Cloudflare Dashboard, open **Workers & Pages → shubham-portfolio → Settings → Domains & Routes** and attach your custom domain.
+2. Update the canonical production URL from `https://shubham-portfolio.nexoralab.workers.dev/` to your custom domain in:
+   - `src/app/core/constants/portfolio.constant.ts` (`SITE_CONFIG.siteUrl`)
+   - `src/index.html` (canonical link, Open Graph, Twitter, and JSON-LD URLs)
+   - `public/robots.txt` (`Sitemap:` URL)
+   - `public/sitemap.xml` (`<loc>` entries)
+3. Run `npm test -- --watch=false`, `npm run typecheck`, `npm run build:cloudflare`, and deploy to preview first (`npm run deploy:cloudflare:preview`) before deploying production (`npm run deploy:cloudflare`).
+
+### Verification status
+
+- **Production & preview:** Live and externally verified on Cloudflare Workers (`https://shubham-portfolio.nexoralab.workers.dev/` and `https://shubham-portfolio-preview.nexoralab.workers.dev/`) for all 6 routes, direct navigation, refresh, 404 on missing assets, theme persistence, project filtering, responsive viewports (320px–1440px), resume PDF delivery, OG image, `robots.txt`, and `sitemap.xml`.
 
 ## Assets
 
