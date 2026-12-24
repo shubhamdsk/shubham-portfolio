@@ -1,5 +1,13 @@
-import { DOCUMENT } from '@angular/common';
-import { Injectable, computed, effect, inject, signal } from '@angular/core';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
+import {
+  DestroyRef,
+  Injectable,
+  PLATFORM_ID,
+  computed,
+  effect,
+  inject,
+  signal,
+} from '@angular/core';
 
 type ThemeMode = 'light' | 'dark';
 type ThemePreference = ThemeMode | 'system';
@@ -9,8 +17,13 @@ type ThemePreference = ThemeMode | 'system';
 })
 export class ThemeService {
   private readonly document = inject(DOCUMENT);
+  private readonly platformId = inject(PLATFORM_ID);
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly isBrowser = isPlatformBrowser(this.platformId);
   private readonly storageKey = 'portfolio-theme-preference';
-  private readonly mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+  private readonly mediaQuery = this.isBrowser
+    ? this.document.defaultView?.matchMedia('(prefers-color-scheme: dark)') ?? null
+    : null;
 
   private readonly systemTheme = signal<ThemeMode>(this.getSystemTheme());
   private readonly preference = signal<ThemePreference>(this.getStoredPreference());
@@ -22,9 +35,16 @@ export class ThemeService {
   readonly isDarkTheme = computed(() => this.theme() === 'dark');
 
   constructor() {
-    this.mediaQuery.addEventListener('change', this.onSystemThemeChange);
+    this.mediaQuery?.addEventListener('change', this.onSystemThemeChange);
+    this.destroyRef.onDestroy(() => {
+      this.mediaQuery?.removeEventListener('change', this.onSystemThemeChange);
+    });
 
     effect(() => {
+      if (!this.isBrowser) {
+        return;
+      }
+
       const preference = this.preference();
       const theme = this.theme();
 
@@ -42,11 +62,15 @@ export class ThemeService {
   };
 
   private getSystemTheme(): ThemeMode {
-    return this.mediaQuery.matches ? 'dark' : 'light';
+    return this.mediaQuery?.matches ? 'dark' : 'light';
   }
 
   private getStoredPreference(): ThemePreference {
-    const storedPreference = localStorage.getItem(this.storageKey);
+    if (!this.isBrowser) {
+      return 'system';
+    }
+
+    const storedPreference = this.document.defaultView?.localStorage.getItem(this.storageKey);
 
     if (storedPreference === 'light' || storedPreference === 'dark') {
       return storedPreference;
@@ -56,16 +80,26 @@ export class ThemeService {
   }
 
   private persistPreference(preference: ThemePreference): void {
+    const storage = this.document.defaultView?.localStorage;
+
+    if (!this.isBrowser || !storage) {
+      return;
+    }
+
     if (preference === 'system') {
-      localStorage.removeItem(this.storageKey);
+      storage.removeItem(this.storageKey);
 
       return;
     }
 
-    localStorage.setItem(this.storageKey, preference);
+    storage.setItem(this.storageKey, preference);
   }
 
   private applyTheme(theme: ThemeMode): void {
+    if (!this.isBrowser) {
+      return;
+    }
+
     const root = this.document.documentElement;
     const themeColorMeta = this.document.querySelector('meta[name="theme-color"]');
     const resolvedThemeColor = theme === 'dark' ? '#0a0e14' : '#f4f8f9';

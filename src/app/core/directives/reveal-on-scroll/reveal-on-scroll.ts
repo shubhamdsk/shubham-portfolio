@@ -23,6 +23,11 @@ export class RevealOnScroll implements OnDestroy {
     }
 
     private observeElement(): void {
+        if (typeof IntersectionObserver === 'undefined') {
+            this.isVisible.set(true);
+            return;
+        }
+
         this.observer = new IntersectionObserver(
             ([entry]) => {
                 if (!entry?.isIntersecting) {

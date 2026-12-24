@@ -126,27 +126,51 @@
 }
 
 @utility text-brand {
-  background: linear-gradient(95deg, #22d3ee 0%, #3b82f6 35%, #8b5cf6 68%, #fb923c 100%);
+  background: linear-gradient(
+    95deg,
+    var(--color-brand-cyan) 0%,
+    var(--color-brand-blue) 35%,
+    var(--color-brand-violet) 68%,
+    var(--color-brand-orange) 100%
+  );
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
 }
 
 @utility bg-brand {
-  background: linear-gradient(115deg, #22d3ee 0%, #3b82f6 35%, #8b5cf6 68%, #fb923c 100%);
+  background: linear-gradient(
+    115deg,
+    var(--color-brand-cyan) 0%,
+    var(--color-brand-blue) 35%,
+    var(--color-brand-violet) 68%,
+    var(--color-brand-orange) 100%
+  );
 }
 
 @utility mark-dark {
   border: 1px solid transparent;
   background:
     linear-gradient(150deg, #1c202b 0%, #07080b 100%) padding-box,
-    linear-gradient(135deg, #22d3ee 0%, #3b82f6 40%, #8b5cf6 70%, #fb923c 100%) border-box;
+    linear-gradient(
+      135deg,
+      var(--color-brand-cyan) 0%,
+      var(--color-brand-blue) 40%,
+      var(--color-brand-violet) 70%,
+      var(--color-brand-orange) 100%
+    ) border-box;
   color: #ffffff;
   box-shadow: 0 8px 22px -10px rgba(7, 8, 11, 0.7);
 }
 
 @utility text-ink-blend {
-  background: linear-gradient(115deg, var(--ink) 0%, var(--ink) 45%, #3b82f6 80%, #8b5cf6 100%);
+  background: linear-gradient(
+    115deg,
+    var(--ink) 0%,
+    var(--ink) 45%,
+    var(--color-brand-blue) 80%,
+    var(--color-brand-violet) 100%
+  );
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
@@ -370,7 +394,13 @@
   border: 1px solid transparent;
   background:
     radial-gradient(circle at 35% 30%, #1c202b, #07080b 70%) padding-box,
-    linear-gradient(135deg, #22d3ee, #3b82f6 40%, #8b5cf6 70%, #fb923c) border-box;
+    linear-gradient(
+      135deg,
+      var(--color-brand-cyan),
+      var(--color-brand-blue) 40%,
+      var(--color-brand-violet) 70%,
+      var(--color-brand-orange)
+    ) border-box;
   box-shadow:
     0 0 60px -10px rgba(59, 130, 246, 0.55),
     0 0 120px -30px rgba(139, 92, 246, 0.6);
@@ -421,8 +451,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  html,
+  main {
+    scroll-behavior: auto !important;
   }
 
   .reveal {

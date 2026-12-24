@@ -1,7 +1,7 @@
 import { filter, map } from 'rxjs';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
-import { ChangeDetectionStrategy, Component, computed, inject, output, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, output, signal, viewChild } from '@angular/core';
 
 import { NavigationItem } from '@models/navigation.model';
 import { ResumeDownload } from '@services/resume-download-service/resume-download';
@@ -13,6 +13,9 @@ import { AppLoader } from '@shared/components/loader/loader';
   imports: [RouterLink, RouterLinkActive, AppLoader],
   templateUrl: './header.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    '(document:keydown.escape)': 'onEscapeKey()',
+  },
 })
 export class Header {
   private readonly router = inject(Router);
@@ -20,6 +23,8 @@ export class Header {
   private readonly themeService = inject(ThemeService);
 
   readonly sectionNavigation = output<string>();
+
+  private readonly menuToggleButton = viewChild<ElementRef<HTMLButtonElement>>('menuToggleButton');
 
   protected readonly isMenuOpen = signal(false);
   protected readonly activeSectionId = signal('home');
@@ -88,6 +93,15 @@ export class Header {
 
   protected onMenuToggle(): void {
     this.isMenuOpen.update((isOpen) => !isOpen);
+  }
+
+  protected onEscapeKey(): void {
+    if (!this.isMenuOpen()) {
+      return;
+    }
+
+    this.isMenuOpen.set(false);
+    this.menuToggleButton()?.nativeElement.focus();
   }
 
   protected onNavigationClick(item: NavigationItem, event: MouseEvent): void {

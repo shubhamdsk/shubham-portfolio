@@ -63,7 +63,7 @@
                 {{ resumeButtonLabel() }}
             </button>
 
-            <button type="button"
+            <button #menuToggleButton type="button"
                 class="inline-flex size-9 flex-col items-center justify-center gap-1 rounded-full border border-line lg:hidden"
                 aria-label="Toggle navigation menu" aria-controls="primary-navigation"
                 [attr.aria-expanded]="isMenuOpen()" (click)="onMenuToggle()">

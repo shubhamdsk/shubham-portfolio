@@ -34,6 +34,7 @@ yarn-error.log
 .sass-cache/
 /connect.lock
 /coverage
+/.wrangler/
 /libpeerconnection.log
 testem.log
 /typings
@@ -42,3 +43,10 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# Graphify (keep graph.json, GRAPH_REPORT.md, and graph.html; ignore local cache/state)
+/graphify-out/cache/
+/graphify-out/.graphify_*
+/graphify-out/.needs_update
+/graphify-out/manifest.json
+/graphify-out/cost.json

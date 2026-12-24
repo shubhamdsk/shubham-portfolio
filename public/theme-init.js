@@ -1,7 +1,18 @@
 (() => {
+  if (typeof window === 'undefined' || typeof document === 'undefined') {
+    return;
+  }
+
   const storageKey = 'portfolio-theme-preference';
-  const storedPreference = window.localStorage.getItem(storageKey);
-  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  let storedPreference = null;
+
+  try {
+    storedPreference = window.localStorage.getItem(storageKey);
+  } catch {
+    // Theme initialization should continue when browser storage is unavailable.
+  }
+
+  const prefersDark = window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false;
   const theme =
     storedPreference === 'light' || storedPreference === 'dark'
       ? storedPreference

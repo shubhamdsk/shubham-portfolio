@@ -1,0 +1,11 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "shubham-portfolio",
+  "main": "./src/worker.js",
+  "compatibility_date": "2026-12-24",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./dist/shubham-portfolio/browser",
+    "binding": "ASSETS",
+  },
+}
