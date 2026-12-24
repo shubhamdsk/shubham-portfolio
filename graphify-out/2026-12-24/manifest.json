@@ -26,8 +26,8 @@
   ".vscode/mcp.json": {
     "mtime": 1792319491.2872682,
     "seen": 1798081469.310699,
-    "ast_hash": "a73020575e74990ecd722ccc5122bb0c",
-    "semantic_hash": "a73020575e74990ecd722ccc5122bb0c"
+    "ast_hash": "",
+    "semantic_hash": ""
   },
   ".vscode/tasks.json": {
     "mtime": 1792319491.2872682,
@@ -48,10 +48,10 @@
     "semantic_hash": "89ee0e7fc022bb7c21fd22b6bad3fc31"
   },
   "package.json": {
-    "mtime": 1792325320.9035168,
-    "seen": 1798081469.3107088,
-    "ast_hash": "69c819ea54b6a20be861608254714dc7",
-    "semantic_hash": "69c819ea54b6a20be861608254714dc7"
+    "mtime": 1798083370.2899082,
+    "seen": 1798083386.4392397,
+    "ast_hash": "3ee3b99e2198481802b9cc6966e967b6",
+    "semantic_hash": ""
   },
   "public/theme-init.js": {
     "mtime": 1798081193.9775357,
@@ -372,10 +372,10 @@
     "semantic_hash": "248b33989292b220457c784ef53e5e84"
   },
   "README.md": {
-    "mtime": 1792319491.2913694,
-    "seen": 1798081469.3110542,
-    "ast_hash": "7dcdcc14f21da60ebab59d678c298a2e",
-    "semantic_hash": "7dcdcc14f21da60ebab59d678c298a2e"
+    "mtime": 1798083154.1068094,
+    "seen": 1798083386.44845,
+    "ast_hash": "d16345bdda75ed096c06eea38d1e671e",
+    "semantic_hash": ""
   },
   "branding/icon.html": {
     "mtime": 1792326414.226573,
@@ -586,5 +586,23 @@
     "seen": 1798081469.311143,
     "ast_hash": "35df68f265de818ce61d84cd1be4fb22",
     "semantic_hash": "35df68f265de818ce61d84cd1be4fb22"
+  },
+  ".github/workflows/deploy-cloudflare.yml": {
+    "mtime": 1798082474.79965,
+    "seen": 1798083386.4379737,
+    "ast_hash": "ddb862899ca299c3905f8613e05dbdbc",
+    "semantic_hash": ""
+  },
+  "src/worker.js": {
+    "mtime": 1798083370.4072301,
+    "seen": 1798083386.4474385,
+    "ast_hash": "e972d15e6d437245bb57b8af7ff78212",
+    "semantic_hash": ""
+  },
+  "package-lock.json": {
+    "mtime": 1798082681.4866254,
+    "seen": 1798083386.4540915,
+    "ast_hash": "d39b8a4255b088ddbc09899cfa710f09",
+    "semantic_hash": ""
   }
 }
