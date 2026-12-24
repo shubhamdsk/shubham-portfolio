@@ -19,7 +19,8 @@ export const HOME_CONTENT = {
   actions: [
     {
       label: 'View my work',
-      path: '/projects',
+      path: '/',
+      fragment: 'projects',
       variant: 'primary',
     },
   ] satisfies readonly HeroAction[],
@@ -135,8 +136,11 @@ export const EXPERIENCE_CONTENT = {
       summary:
         'Polyglot developer for MSIG USA, a large insurance group, building software across multiple lines of business (LOBs), from the interface to the services behind it.',
       isCurrent: true,
-      responsibilities: [],
-      technologies: [],
+      responsibilities: [
+        'Build full-stack web features across multiple lines of business (LOBs) for MSIG USA.',
+        'Develop frontend interfaces and supporting backend services across the application stack.',
+      ],
+      technologies: ['Angular', 'React', 'TypeScript', '.NET', 'PostgreSQL'],
     },
     {
       role: 'Software Engineer',
@@ -310,6 +314,7 @@ export const CONTACT_CONTENT = {
       'Have a product in mind, a collaboration, or just want to talk engineering? Email is the fastest way to reach me.',
     email: PORTFOLIO_LINKS.email,
     location: 'Based in Pune, India. Working with teams across time zones.',
+    availability: 'Open to Angular, React and Full-Stack Software Engineer opportunities.',
   } satisfies ContactPageContent,
   links: [
     {

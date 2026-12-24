@@ -16,6 +16,15 @@
             <p class="section-desc">
                 {{ projectsContent().description }}
             </p>
+
+            @if (headingLevel() === 2) {
+            <div class="mt-5">
+                <a class="text-link" routerLink="/projects">
+                    Explore all projects
+                    <span aria-hidden="true">&rarr;</span>
+                </a>
+            </div>
+            }
         </header>
 
         @if (headingLevel() === 1) {

@@ -34,8 +34,20 @@ describe('Shell', () => {
     expect(host.querySelectorAll('app-header').length).toBe(1);
     expect(host.querySelectorAll('main').length).toBe(1);
     expect(main?.getAttribute('tabindex')).toBe('-1');
+    expect(main?.classList.contains('overflow-y-auto')).toBe(false);
     expect(host.querySelectorAll('app-footer').length).toBe(1);
     expect(host.querySelector('main router-outlet')).not.toBeNull();
+  });
+
+  it('scrolls the window to top when Scroll to top button is clicked', () => {
+    const scrollToSpy = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+    const scrollTopButton = (fixture.nativeElement as HTMLElement).querySelector(
+      'button[aria-label="Scroll to top"]'
+    ) as HTMLButtonElement;
+
+    scrollTopButton.click();
+    expect(scrollToSpy).toHaveBeenCalledWith(expect.objectContaining({ top: 0, left: 0 }));
+    scrollToSpy.mockRestore();
   });
 
   it('renders exactly one primary h1 and five h2 section headings on the homepage', async () => {

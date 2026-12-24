@@ -16,7 +16,7 @@ import { HeroTechItem } from '@models/hero.model';
         @for (item of placedItems(); track item.name) {
         <li class="tech-orbit__slot" [style.--angle.deg]="item.angle">
           <div class="tech-orbit__face tech-orbit__chip">
-            <img [src]="item.icon" alt="" width="36" height="36" loading="lazy" decoding="async" />
+            <img [src]="item.icon" alt="" aria-hidden="true" width="36" height="36" loading="lazy" decoding="async" />
             <span>{{ item.name }}</span>
           </div>
         </li>

@@ -74,13 +74,10 @@
                 <span class="sr-only">{{ themeToggleLabel() }}</span>
             </button>
 
-            <button class="btn btn-primary hidden min-h-9 px-4 sm:inline-flex" type="button"
-                [disabled]="isResumeDownloading()" (click)="onResumeDownload()">
-                @if (isResumeDownloading()) {
-                <app-loader size="sm" />
-                }
-                {{ resumeButtonLabel() }}
-            </button>
+            <a class="btn btn-primary hidden min-h-9 px-4 sm:inline-flex" [href]="resumeHref"
+                [attr.download]="resumeFileName" aria-label="Download Shubham Deshmukh resume PDF">
+                Resume
+            </a>
 
             <button #menuToggleButton type="button"
                 class="inline-flex size-9 flex-col items-center justify-center gap-1 rounded-full border border-line lg:hidden"

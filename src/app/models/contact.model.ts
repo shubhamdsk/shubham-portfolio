@@ -6,6 +6,7 @@ export interface ContactPageContent {
   readonly description: string;
   readonly email: string;
   readonly location: string;
+  readonly availability?: string;
 }
 
 export interface ContactLink {

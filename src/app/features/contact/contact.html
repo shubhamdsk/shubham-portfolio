@@ -31,6 +31,9 @@
                     </a>
 
                     <p class="mt-4 text-sm text-muted">{{ contactContent().location }}</p>
+                    @if (contactContent().availability) {
+                    <p class="mt-2 text-sm font-medium text-ink-2">{{ contactContent().availability }}</p>
+                    }
                 </div>
 
                 <ul class="grid min-w-0 gap-1" aria-label="Other ways to connect">

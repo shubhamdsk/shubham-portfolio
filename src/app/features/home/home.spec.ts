@@ -1,33 +1,17 @@
-import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 
 import { PORTFOLIO_LINKS } from '@core/constants/portfolio.constant';
-import { ResumeDownload } from '@services/resume-download-service/resume-download';
 import { Home } from './home';
 
 describe('Home', () => {
   let component: Home;
   let fixture: ComponentFixture<Home>;
-  let isDownloadingSignal: ReturnType<typeof signal<boolean>>;
-  let downloadResumeSpy: ReturnType<typeof vi.fn>;
 
   beforeEach(async () => {
-    isDownloadingSignal = signal(false);
-    downloadResumeSpy = vi.fn().mockResolvedValue(undefined);
-
     await TestBed.configureTestingModule({
       imports: [Home],
-      providers: [
-        provideRouter([]),
-        {
-          provide: ResumeDownload,
-          useValue: {
-            isDownloading: isDownloadingSignal.asReadonly(),
-            downloadResume: downloadResumeSpy,
-          },
-        },
-      ],
+      providers: [provideRouter([])],
     }).compileComponents();
 
     fixture = TestBed.createComponent(Home);
@@ -60,28 +44,43 @@ describe('Home', () => {
     }
   });
 
-  it('renders primary CTA pointing to /projects and triggers resume download on secondary CTA', async () => {
+  it('renders primary CTA scrolling to #projects, Explore all projects link, and native resume anchor', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     const primaryCta = Array.from(compiled.querySelectorAll('a')).find((a) =>
       a.textContent?.includes('View my work')
     );
 
-    expect(primaryCta?.getAttribute('href')).toBe('/projects');
+    expect(primaryCta?.getAttribute('href')).toBe('/#projects');
 
-    const resumeButton = Array.from(compiled.querySelectorAll('button')).find((b) =>
-      b.textContent?.includes('Download resume')
-    ) as HTMLButtonElement;
+    const exploreAllLink = Array.from(compiled.querySelectorAll('a')).find((a) =>
+      a.textContent?.includes('Explore all projects')
+    );
+    expect(exploreAllLink?.getAttribute('href')).toBe('/projects');
 
-    expect(resumeButton).toBeTruthy();
-    expect(resumeButton.disabled).toBe(false);
+    const resumeLink = Array.from(compiled.querySelectorAll('a')).find((a) =>
+      a.textContent?.includes('Download resume')
+    ) as HTMLAnchorElement;
 
-    resumeButton.click();
-    expect(downloadResumeSpy).toHaveBeenCalledTimes(1);
+    expect(resumeLink).toBeTruthy();
+    expect(resumeLink.getAttribute('href')).toBe(PORTFOLIO_LINKS.resume.path);
+    expect(resumeLink.getAttribute('download')).toBe(PORTFOLIO_LINKS.resume.fileName);
+    expect(resumeLink.getAttribute('aria-label')).toBeTruthy();
+  });
 
-    isDownloadingSignal.set(true);
-    await fixture.whenStable();
-    expect(resumeButton.disabled).toBe(true);
-    expect(resumeButton.textContent).toContain('Downloading...');
+  it('marks decorative tech orbit icons with empty alt and aria-hidden', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    const orbitImages = Array.from(compiled.querySelectorAll('app-tech-orbit img')) as HTMLImageElement[];
+
+    expect(orbitImages.length).toBe(12);
+    for (const img of orbitImages) {
+      expect(img.getAttribute('alt')).toBe('');
+      expect(img.getAttribute('aria-hidden')).toBe('true');
+    }
+  });
+
+  it('renders the professional availability statement', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.textContent).toContain('Open to Angular, React and Full-Stack Software Engineer opportunities.');
   });
 
   it('renders external social links with safe attributes and accessible labels', () => {

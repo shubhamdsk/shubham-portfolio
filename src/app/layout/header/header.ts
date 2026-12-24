@@ -1,30 +1,31 @@
+import { DOCUMENT } from '@angular/common';
 import { filter, map } from 'rxjs';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, NavigationStart, Router, RouterLink, RouterLinkActive } from '@angular/router';
-import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, output, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, computed, effect, inject, output, signal, viewChild } from '@angular/core';
 
-import { PRIMARY_SOCIAL_LINKS } from '@core/constants/portfolio.constant';
+import { PORTFOLIO_LINKS, PRIMARY_SOCIAL_LINKS } from '@core/constants/portfolio.constant';
 import { NavigationItem } from '@models/navigation.model';
 import { SocialChannelLink } from '@models/social-link.model';
-import { ResumeDownload } from '@services/resume-download-service/resume-download';
 import { ThemeService } from '@services/theme/theme.service';
-import { AppLoader } from '@shared/components/loader/loader';
 import { SocialIcon } from '@shared/components/social-icon/social-icon';
 
 @Component({
   selector: 'app-header',
-  imports: [RouterLink, RouterLinkActive, AppLoader, SocialIcon],
+  imports: [RouterLink, RouterLinkActive, SocialIcon],
   templateUrl: './header.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
+    class: 'sticky top-0 z-30 block',
     '(document:keydown.escape)': 'onEscapeKey()',
     '(window:resize)': 'onWindowResize()',
   },
 })
 export class Header {
   private readonly router = inject(Router);
-  private readonly resumeDownloadService = inject(ResumeDownload);
   private readonly themeService = inject(ThemeService);
+  private readonly document = inject(DOCUMENT);
+  private readonly destroyRef = inject(DestroyRef);
 
   readonly sectionNavigation = output<string>();
 
@@ -32,8 +33,9 @@ export class Header {
 
   protected readonly isMenuOpen = signal(false);
   protected readonly activeSectionId = signal('home');
-  protected readonly isResumeDownloading = this.resumeDownloadService.isDownloading;
   protected readonly isDarkTheme = this.themeService.isDarkTheme;
+  protected readonly resumeHref = PORTFOLIO_LINKS.resume.path;
+  protected readonly resumeFileName = PORTFOLIO_LINKS.resume.fileName;
 
   private readonly currentUrl = toSignal(
     this.router.events.pipe(
@@ -47,17 +49,22 @@ export class Header {
     this.router.events
       .pipe(
         filter((event): event is NavigationStart => event instanceof NavigationStart),
-        takeUntilDestroyed()
+        takeUntilDestroyed(this.destroyRef)
       )
       .subscribe(() => {
         this.isMenuOpen.set(false);
       });
+
+    effect(() => {
+      this.document.body.style.overflow = this.isMenuOpen() ? 'hidden' : '';
+    });
+
+    this.destroyRef.onDestroy(() => {
+      this.document.body.style.overflow = '';
+    });
   }
 
   protected readonly isHomeRoute = computed(() => this.currentUrl().split(/[?#]/)[0] === '/');
-  protected readonly resumeButtonLabel = computed(() =>
-    this.isResumeDownloading() ? 'Downloading...' : 'Resume'
-  );
   protected readonly themeToggleLabel = computed(() =>
     this.isDarkTheme() ? 'Switch to light theme' : 'Switch to dark theme'
   );
@@ -136,10 +143,6 @@ export class Header {
     if (this.isMenuOpen() && window.innerWidth >= 1024) {
       this.isMenuOpen.set(false);
     }
-  }
-
-  protected async onResumeDownload(): Promise<void> {
-    await this.resumeDownloadService.downloadResume();
   }
 
   protected onThemeToggle(): void {

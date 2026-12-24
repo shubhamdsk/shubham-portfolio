@@ -85,14 +85,25 @@
 }
 
 @layer base {
-  html,
+  html {
+    @apply m-0 min-h-full w-full;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+  }
+
+  html.scroll-active {
+    scrollbar-color: var(--line-strong) transparent;
+  }
+
   body,
   app-root {
-    @apply m-0 h-full w-full;
+    @apply m-0 min-h-full w-full;
   }
 
   body {
-    @apply overflow-hidden bg-bg font-sans text-ink antialiased;
+    @apply overflow-x-clip bg-bg font-sans text-ink antialiased;
     font-feature-settings: 'cv11', 'ss01';
     line-height: 1.6;
   }
@@ -215,15 +226,6 @@
 
 @utility text-link {
   @apply inline-flex items-center gap-1 text-sm font-medium text-ink underline decoration-line-strong underline-offset-4 transition hover:text-accent hover:decoration-current;
-}
-
-.main-scroll {
-  scrollbar-width: thin;
-  scrollbar-color: transparent transparent;
-}
-
-.main-scroll--active {
-  scrollbar-color: var(--line-strong) transparent;
 }
 
 .nav-link-active {

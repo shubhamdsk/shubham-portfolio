@@ -3,9 +3,7 @@
 
 <app-header #appHeader (sectionNavigation)="onSectionNavigation($event)" />
 
-<main id="main-content" #mainContent tabindex="-1"
-  class="main-scroll min-h-0 overflow-x-hidden overflow-y-auto scroll-smooth"
-  [class.main-scroll--active]="isScrolling()">
+<main id="main-content" #mainContent tabindex="-1" class="min-w-0 overflow-x-clip">
   <router-outlet />
 </main>
 

@@ -8,6 +8,7 @@ export interface HeroContent {
 export interface HeroAction {
   readonly label: string;
   readonly path: string;
+  readonly fragment?: string;
   readonly variant: 'primary' | 'secondary';
 }
 

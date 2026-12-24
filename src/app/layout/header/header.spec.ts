@@ -59,6 +59,16 @@ describe('Header', () => {
     expect(nav.classList.contains('hidden')).toBe(false);
   });
 
+  it('renders a native anchor for header resume download', () => {
+    const resumeLink = (fixture.nativeElement as HTMLElement).querySelector(
+      'a[download="Shubham_Deshmukh_Resume.pdf"]'
+    ) as HTMLAnchorElement;
+
+    expect(resumeLink).toBeTruthy();
+    expect(resumeLink.getAttribute('href')).toBe('assets/documents/Shubham_Deshmukh_Resume.pdf');
+    expect(resumeLink.getAttribute('aria-label')).toBeTruthy();
+  });
+
   it('closes open mobile navigation and restores focus to toggle on Escape', async () => {
     const toggle = getMenuToggle();
     toggle.click();
@@ -150,7 +160,7 @@ describe('Header', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     const mobileLinks = Array.from(getNav().querySelectorAll(':scope > div a')) as HTMLAnchorElement[];
     const desktopLinks = Array.from(
-      compiled.querySelectorAll('header > div > div:last-child > a')
+      compiled.querySelectorAll('header > div > div:last-child > a[target="_blank"]')
     ) as HTMLAnchorElement[];
 
     expect(mobileLinks.map((a) => a.textContent?.trim())).toEqual(['GitHub', 'LinkedIn', 'Email']);

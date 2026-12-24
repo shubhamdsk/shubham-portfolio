@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 import { PROJECTS_CONTENT } from '@core/constants/section-content.constant';
 import { RevealOnScroll } from '@core/directives/reveal-on-scroll/reveal-on-scroll';
@@ -7,7 +8,7 @@ import { SectionHeadingLevel } from '@models/section.model';
 
 @Component({
   selector: 'app-projects',
-  imports: [RevealOnScroll],
+  imports: [RevealOnScroll, RouterLink],
   templateUrl: './projects.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

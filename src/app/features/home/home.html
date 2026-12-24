@@ -29,19 +29,17 @@
             <div class="mt-8 flex flex-wrap gap-3">
                 @for (action of heroActions; track action.label) {
                 <a class="btn w-full sm:w-auto" [class.btn-primary]="action.variant === 'primary'"
-                    [class.btn-secondary]="action.variant === 'secondary'" [routerLink]="action.path">
+                    [class.btn-secondary]="action.variant === 'secondary'" [routerLink]="action.path"
+                    [fragment]="action.fragment">
                     {{ action.label }}
                     <span aria-hidden="true">&rarr;</span>
                 </a>
                 }
 
-                <button class="btn btn-secondary w-full sm:w-auto" type="button" [disabled]="isResumeDownloading()"
-                    (click)="onResumeDownload()">
-                    @if (isResumeDownloading()) {
-                    <app-loader size="sm" />
-                    }
-                    {{ resumeButtonLabel() }}
-                </button>
+                <a class="btn btn-secondary w-full sm:w-auto" [href]="resumeHref"
+                    [attr.download]="resumeFileName" aria-label="Download Shubham Deshmukh resume PDF">
+                    Download resume
+                </a>
             </div>
 
             <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2" aria-label="Social links">
