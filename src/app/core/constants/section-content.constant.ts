@@ -263,6 +263,15 @@ export const PROJECTS_CONTENT = {
           technologies: ['React', '.NET', 'YARP', 'Docker'],
           links: [{ label: 'Source', url: 'https://github.com/shubhamdsk/SQL-Automation-Next' }],
         },
+        {
+          title: 'Bhagavad Gita',
+          category: 'Personal, live',
+          description:
+            'Multilingual digital scripture reader shell with 18-chapter navigation, language switching (Sanskrit, English, Hindi, Marathi), reading-width controls and Supabase auth.',
+          points: [],
+          technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Supabase', 'Cloudflare Workers'],
+          links: [{ label: 'Live site', url: 'https://bhagavad-gita.nexoralab.workers.dev/' }],
+        },
       ],
     },
   ] satisfies readonly ProjectGroup[],

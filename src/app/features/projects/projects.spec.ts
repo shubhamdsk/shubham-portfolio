@@ -35,6 +35,8 @@ describe('Projects', () => {
     ]);
     expect(buttons[0].getAttribute('aria-pressed')).toBe('true');
     expect(compiled.querySelectorAll('h3').length).toBe(2);
+    expect(compiled.querySelectorAll('h4').length).toBe(9);
+    expect(compiled.textContent).toContain('Bhagavad Gita');
 
     buttons[1].click();
     await fixture.whenStable();
@@ -43,16 +45,19 @@ describe('Projects', () => {
     expect(Array.from(compiled.querySelectorAll('h3')).map((h) => h.textContent?.trim())).toEqual([
       'Enterprise platforms',
     ]);
+    expect(compiled.querySelectorAll('h4').length).toBe(3);
 
     buttons[2].click();
     await fixture.whenStable();
     expect(Array.from(compiled.querySelectorAll('h3')).map((h) => h.textContent?.trim())).toEqual([
       'Independent work',
     ]);
+    expect(compiled.querySelectorAll('h4').length).toBe(6);
 
     buttons[0].click();
     await fixture.whenStable();
     expect(compiled.querySelectorAll('h3').length).toBe(2);
+    expect(compiled.querySelectorAll('h4').length).toBe(9);
   });
 
   it('hides category filters when embedded as h2 section on homepage', async () => {

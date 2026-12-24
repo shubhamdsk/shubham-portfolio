@@ -83,6 +83,28 @@ describe('Header', () => {
     expect(toggle.getAttribute('aria-expanded')).toBe('false');
     expect(getNav().classList.contains('hidden')).toBe(true);
     expect(document.activeElement).toBe(toggle);
+    expect(document.body.style.overflow).toBe('');
+  });
+
+  it('restores focus to toggle and body overflow across repeated Escape open/close cycles', async () => {
+    const toggle = getMenuToggle();
+
+    for (let cycle = 0; cycle < 2; cycle++) {
+      toggle.click();
+      await fixture.whenStable();
+      expect(toggle.getAttribute('aria-expanded')).toBe('true');
+      expect(document.body.style.overflow).toBe('hidden');
+
+      const navLinks = Array.from(getNav().querySelectorAll('a')) as HTMLAnchorElement[];
+      navLinks[cycle === 0 ? 0 : navLinks.length - 1].focus();
+
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+      await fixture.whenStable();
+
+      expect(toggle.getAttribute('aria-expanded')).toBe('false');
+      expect(document.activeElement).toBe(toggle);
+      expect(document.body.style.overflow).toBe('');
+    }
   });
 
   it('does nothing on Escape when mobile navigation is already closed', async () => {
