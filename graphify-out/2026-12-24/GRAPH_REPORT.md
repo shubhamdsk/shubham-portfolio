@@ -1,33 +1,32 @@
 # Graph Report - shubham-portfolio  (2026-12-24)
 
 ## Corpus Check
-- 68 files · ~18,082 words
+- 72 files · ~21,253 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 34 file(s) not represented in the graph (top: .sqlite 7, .sqlite-shm 7, .sqlite-wal 7)
-- WARNING: 34 of 137 files seen (25%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
+- Unclassified: 10 file(s) not represented in the graph (top: (none) 5, .jsonc 2, .ico 1)
 
 ## Summary
-- 420 nodes · 640 edges · 35 communities (23 shown, 12 thin omitted)
-- Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 36 edges (avg confidence: 0.9)
+- 463 nodes · 764 edges · 29 communities (21 shown, 8 thin omitted)
+- Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 41 edges (avg confidence: 0.9)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `367bbd14`
+- Built from commit: `f3e56548`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- dependencies
-- Angular App Core & Routing
+- about.ts
+- scripts
 - UI Constants & Directives
-- GitHub Pages Deploy Workflow
-- experience.ts
+- deploy.yml
+- Header
 - Angular CLI Build Targets
 - Angular Workspace Configuration
 - Brand Icons & Social Preview
 - Frontend & JS Tech Icons
 - Angular Section & Layout Templates
-- Shell Layout & Scroll Navigation
+- home.ts
 - deploy
 - Resume & Career Experience
 - Cloud & Container Tech Icons
@@ -37,75 +36,69 @@
 - AI & Portfolio Dev Guidelines
 - SD Brand Icon Template
 - Open Graph Preview Template
-- Project README Documentation
+- Shell
 - App Root Outlet Template
 - Index HTML & SEO Metadata
 - middleware-loader.entry.ts
-- deploy-cloudflare.yml
-- devDependencies
-- scripts
-- dev-HeztVd/worker.js
 - package.json
-- jsdom@^28.0.0
-- vitest@^4.0.8
-- wrangler@4.177.0
+- dev-HeztVd/worker.js
 
 ## God Nodes (most connected - your core abstractions)
-1. `@angular/core` - 32 edges
-2. `scripts` - 12 edges
-3. `@angular/router` - 12 edges
-4. `Shell` - 12 edges
-5. `ThemeService` - 12 edges
-6. `RevealOnScroll` - 11 edges
-7. `Home` - 11 edges
-8. `IconName` - 11 edges
-9. `IconTone` - 11 edges
-10. `Header` - 10 edges
+1. `@angular/core` - 36 edges
+2. `Header` - 15 edges
+3. `@angular/router` - 14 edges
+4. `RevealOnScroll` - 14 edges
+5. `IconName` - 14 edges
+6. `ThemeService` - 13 edges
+7. `Shell` - 13 edges
+8. `scripts` - 12 edges
+9. `Home` - 12 edges
+10. `IconTone` - 11 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `HTML Resume Source` --semantically_similar_to--> `Shubham Deshmukh Resume PDF`  [INFERRED] [semantically similar]
   resume/resume.html → public/assets/documents/Shubham_Deshmukh_Resume.pdf
-- `Angular Portfolio Development Guidelines` --semantically_similar_to--> `Copilot Angular Guidelines`  [INFERRED] [semantically similar]
-  AGENTS.md → .github/copilot-instructions.md
-- `SD Squircle Badge and Cyan-Violet-Orange Brand Gradient Wave` --semantically_similar_to--> `PWA Icon 192x192 (SD Squircle)`  [INFERRED] [semantically similar]
-  public/assets/images/portfolio-preview.png → public/assets/images/icon-192.png
-- `Apple Touch Icon (SD Monogram)` --semantically_similar_to--> `Maskable PWA Icon 512x512 (SD Monogram)`  [INFERRED] [semantically similar]
-  public/assets/images/apple-touch-icon.png → public/assets/images/icon-maskable-512.png
-- `Favicon 32x32 (SD Squircle)` --semantically_similar_to--> `PWA Icon 192x192 (SD Squircle)`  [INFERRED] [semantically similar]
-  public/assets/images/favicon-32x32.png → public/assets/images/icon-192.png
+- `6. Accessibility Requirements` --references--> `RevealOnScroll`  [INFERRED]
+  docs/design-system.md → src/app/core/directives/reveal-on-scroll/reveal-on-scroll.ts
+- `7. Resolved Inconsistencies & Deferred Items` --references--> `RevealOnScroll`  [INFERRED]
+  docs/design-system.md → src/app/core/directives/reveal-on-scroll/reveal-on-scroll.ts
+- `1. Visual Identity & Theme Architecture` --references--> `ThemeService`  [INFERRED]
+  docs/design-system.md → src/app/services/theme/theme.service.ts
+- `7. Resolved Inconsistencies & Deferred Items` --references--> `Header`  [INFERRED]
+  docs/design-system.md → src/app/layout/header/header.ts
 
 ## Import Cycles
 - None detected.
 
-## Communities (35 total, 12 thin omitted)
+## Communities (29 total, 8 thin omitted)
 
-### Community 0 - "dependencies"
+### Community 0 - "about.ts"
 Cohesion: 0.13
-Nodes (15): dependencies, @angular/common@^21.2.0, @angular/compiler@^21.2.0, @angular/core@^21.2.0, @angular/forms@^21.2.0, @angular/platform-browser@^21.2.0, @angular/router@^21.2.0, rxjs@~7.8.0 (+7 more)
+Nodes (15): ICON_PATHS, ICON_TONE_CLASSES, About, Home, AboutContent, AboutHighlight, HeroAction, HeroContent (+7 more)
 
-### Community 1 - "Angular App Core & Routing"
-Cohesion: 0.07
-Nodes (15): @angular/core, @angular/router, App, appConfig, routes, PORTFOLIO_LINKS, SOCIAL_LINKS, Footer (+7 more)
+### Community 1 - "scripts"
+Cohesion: 0.17
+Nodes (12): scripts, build, build:cloudflare, deploy:cloudflare, deploy:cloudflare:preview, ng, preview:cloudflare, start (+4 more)
 
 ### Community 2 - "UI Constants & Directives"
-Cohesion: 0.10
-Nodes (28): ICON_PATHS, ICON_TONE_CLASSES, ABOUT_CONTENT, CONTACT_CONTENT, HOME_CONTENT, SKILLS_CONTENT, About, Contact (+20 more)
+Cohesion: 0.07
+Nodes (26): SOCIAL_LINKS, ABOUT_CONTENT, CONTACT_CONTENT, EXPERIENCE_CONTENT, HOME_CONTENT, PROJECTS_CONTENT, SKILLS_CONTENT, RevealOnScroll (+18 more)
 
-### Community 3 - "GitHub Pages Deploy Workflow"
-Cohesion: 0.05
-Nodes (39): name, runs-on, steps, concurrency, cancel-in-progress, group, environment, if (+31 more)
+### Community 3 - "deploy.yml"
+Cohesion: 0.08
+Nodes (23): concurrency, cancel-in-progress, group, jobs, validate, name, on, pull_request (+15 more)
 
-### Community 4 - "experience.ts"
-Cohesion: 0.12
-Nodes (11): EXPERIENCE_CONTENT, PROJECTS_CONTENT, RevealOnScroll, Experience, Projects, ExperienceItem, ExperiencePageContent, ProjectGroup (+3 more)
+### Community 4 - "Header"
+Cohesion: 0.06
+Nodes (19): 1. Visual Identity & Theme Architecture, 2. Color Tokens, 3. Typography & Font Strategy, 4. Layout, Spacing, Radii & Motion, 5. Component Variants & Interaction States, 6. Accessibility Requirements, 7. Resolved Inconsistencies & Deferred Items, Atmospheric, Shadow & Wave Tokens (+11 more)
 
 ### Community 5 - "Angular CLI Build Targets"
 Cohesion: 0.07
 Nodes (29): build, serve, test, builder, configurations, defaultConfiguration, options, development (+21 more)
 
 ### Community 6 - "Angular Workspace Configuration"
-Cohesion: 0.13
-Nodes (14): cli, packageManager, newProjectRoot, projects, shubham-portfolio, $schema, style, @schematics/angular:component (+6 more)
+Cohesion: 0.12
+Nodes (15): cli, analytics, packageManager, newProjectRoot, projects, shubham-portfolio, $schema, style (+7 more)
 
 ### Community 7 - "Brand Icons & Social Preview"
 Cohesion: 0.20
@@ -119,9 +112,13 @@ Nodes (12): Angular Framework, Angular Tech Icon SVG, Next.js Framework, Next.js
 Cohesion: 0.20
 Nodes (10): About Section Template, Contact Section Template, Experience Section Template, Home Page Template, Projects Section Template, Skills Section Template, Footer Template, Header Template (+2 more)
 
+### Community 10 - "home.ts"
+Cohesion: 0.08
+Nodes (24): @angular/common, @angular/core, @angular/platform-browser, @angular/router, rxjs, App, appConfig, routes (+16 more)
+
 ### Community 11 - "deploy"
-Cohesion: 0.10
-Nodes (21): environment, if, name, runs-on, steps, timeout-minutes, CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN (+13 more)
+Cohesion: 0.04
+Nodes (48): concurrency, cancel-in-progress, group, default, description, required, type, environment (+40 more)
 
 ### Community 12 - "Resume & Career Experience"
 Cohesion: 0.25
@@ -151,45 +148,33 @@ Nodes (3): Copilot Angular Guidelines, Angular Portfolio Development Guidelines,
 Cohesion: 0.12
 Nodes (5): __INTERNAL_WRANGLER_MIDDLEWARE__, __Facade_ScheduledController__, wrapExportedHandler(), dispatcher(), wrapWorkerEntrypoint()
 
-### Community 27 - "deploy-cloudflare.yml"
-Cohesion: 0.11
-Nodes (17): concurrency, cancel-in-progress, group, default, description, required, type, confirm_production (+9 more)
-
-### Community 28 - "devDependencies"
-Cohesion: 0.15
-Nodes (13): devDependencies, @angular/build@^21.2.18, @angular/compiler-cli@^21.2.0, postcss@^8.5.30, prettier@^3.8.1, tailwindcss@^4.3.3, typescript@~5.9.2, @angular/build (+5 more)
-
-### Community 29 - "scripts"
-Cohesion: 0.17
-Nodes (12): scripts, build, build:cloudflare, build:github-pages, deploy:cloudflare, deploy:cloudflare:preview, ng, preview:cloudflare (+4 more)
+### Community 28 - "package.json"
+Cohesion: 0.07
+Nodes (39): dependencies, @angular/common@^21.2.28, @angular/compiler@^21.2.28, @angular/core@^21.2.28, @angular/forms@^21.2.28, @angular/platform-browser@^21.2.28, @angular/router@^21.2.28, rxjs@~7.8.0 (+31 more)
 
 ### Community 30 - "dev-HeztVd/worker.js"
 Cohesion: 0.29
 Nodes (7): __facade_invoke__(), __facade_invokeChain__(), __facade_register__(), fetch(), reduceError(), wrapExportedHandler(), wrapWorkerEntrypoint()
 
-### Community 31 - "package.json"
-Cohesion: 0.22
-Nodes (8): @angular/cli@^21.2.18, @tailwindcss/postcss@^4.3.3, name, packageManager, private, version, @angular/cli, @tailwindcss/postcss
-
 ## Knowledge Gaps
-- **36 isolated node(s):** `HTML Resume Source`, `Shubham Portfolio README`, `Portfolio Index HTML & JSON-LD`, `AI-Assisted SW (Schaeffler)`, `Hare and Turtle AI Solutions (MSIG USA)` (+31 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 177 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **12 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **36 isolated node(s):** `HTML Resume Source`, `Portfolio Index HTML & JSON-LD`, `Shubham Portfolio README`, `AI-Assisted SW (Schaeffler)`, `Hare and Turtle AI Solutions (MSIG USA)` (+31 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 194 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **8 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `@angular/core` connect `Angular App Core & Routing` to `dependencies`, `UI Constants & Directives`, `experience.ts`, `package.json`?**
-  _High betweenness centrality (0.093) - this node is a cross-community bridge._
-- **What connects `HTML Resume Source`, `Shubham Portfolio README`, `Portfolio Index HTML & JSON-LD` to the rest of the system?**
+- **Why does `@angular/core` connect `home.ts` to `about.ts`, `UI Constants & Directives`, `package.json`?**
+  _High betweenness centrality (0.098) - this node is a cross-community bridge._
+- **Are the 2 inferred relationships involving `RevealOnScroll` (e.g. with `6. Accessibility Requirements` and `7. Resolved Inconsistencies & Deferred Items`) actually correct?**
+  _`RevealOnScroll` has 2 INFERRED edges - model-reasoned connections that need verification._
+- **What connects `HTML Resume Source`, `Portfolio Index HTML & JSON-LD`, `Shubham Portfolio README` to the rest of the system?**
   _36 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `dependencies` be split into smaller, more focused modules?**
-  _Cohesion score 0.13333333333333333 - nodes in this community are weakly interconnected._
-- **Why does `scripts` connect `scripts` to `package.json`?**
-  _High betweenness centrality (0.024) - this node is a cross-community bridge._
-- **Should `Angular App Core & Routing` be split into smaller, more focused modules?**
-  _Cohesion score 0.0693815987933635 - nodes in this community are weakly interconnected._
-- **Why does `@angular/router` connect `Angular App Core & Routing` to `dependencies`, `UI Constants & Directives`, `package.json`?**
-  _High betweenness centrality (0.023) - this node is a cross-community bridge._
+- **Should `about.ts` be split into smaller, more focused modules?**
+  _Cohesion score 0.1310344827586207 - nodes in this community are weakly interconnected._
+- **Why does `RevealOnScroll` connect `UI Constants & Directives` to `about.ts`, `Header`, `home.ts`?**
+  _High betweenness centrality (0.030) - this node is a cross-community bridge._
 - **Should `UI Constants & Directives` be split into smaller, more focused modules?**
-  _Cohesion score 0.09610389610389611 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.0734006734006734 - nodes in this community are weakly interconnected._
+- **Should `deploy.yml` be split into smaller, more focused modules?**
+  _Cohesion score 0.08333333333333333 - nodes in this community are weakly interconnected._
